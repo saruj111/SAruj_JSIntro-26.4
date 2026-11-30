@@ -71,7 +71,7 @@ messageForm.addEventListener("submit", function (event) {
 })
 
 // Projects Section
-const projectSection = document.getElementById("projects")
+const projectSection = document.getElementById("Projects")
 const projectList = projectSection.querySelector("ul")
 
 // Fetch GitHub repositories
