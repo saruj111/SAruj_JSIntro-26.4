@@ -19,13 +19,15 @@ As part of this project, I also created an Open API page that uses the Fetch API
 
 ## Running the Project
 
-Open `index.html` in your browser to view the portfolio website.
-
-For the best experience, open the project in Visual Studio Code and use the Live Server extension to run the site locally.
-
 To view this portfolio website:
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/your-repository-name.git
-   ```
+1. Clone the repository.
+2. Open the project folder in Visual Studio Code.
+3. Open `index.html` in your browser, or use the Live Server extension.
+
+### Site Pages
+
+- `index.html` – Main portfolio page.
+- `open-api.html` – Open API project page that fetches and displays data from a public API.
+
+The Open API page can be accessed directly by opening `open-api.html` or by using the navigation link on the portfolio homepage.
