@@ -202,7 +202,7 @@ async function fetchRandomDog() {
     }
 
     breedContainer.innerHTML = `
-      <div class="breed-card">
+      <div class="breed-card random-dog-card">
         <img
           src="${data[0].url}"
           alt="Random Dog"
