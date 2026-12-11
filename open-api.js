@@ -41,21 +41,22 @@ function toggleFavorite(breedName) {
 
 async function fetchBreeds() {
   try {
-    breedContainer.innerHTML = "<p>Loading breeds...</p>";
+    const response = await fetch(
+      "https://api.thedogapi.com/v1/breeds"
+    );
 
-    const response = await fetch("https://api.thedogapi.com/v1/breeds")
+    console.log("Status:", response.status);
 
     const data = await response.json();
 
-console.log(data);
+    console.log("Data:", data);
 
-allBreeds = data;
-     
-    populateBreedGroups();
-    displayBreeds(allBreeds);
+    allBreeds = data;
 
   } catch (error) {
     console.error(error);
+  }
+}
 
     breedContainer.innerHTML =
       "<p>Failed to load breeds.</p>";
