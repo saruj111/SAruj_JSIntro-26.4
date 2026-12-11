@@ -1,56 +1,224 @@
-section {
-  scroll-margin-top: 76px;
+/* Page Styling */
+
+body {
+  background-color: #f4f7fc;
+  color: #333333;
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
 }
 
-#leave-message input,
-#leave-message textarea {
-  width: 100%;
-  max-width: 480px;
-  padding: 8px 10px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 0.95rem;
-  box-sizing: border-box;
+/* Navigation */
+
+nav {
+  background-color: #1f2937;
+  padding: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-#leave-message button[type="submit"] {
-  background-color: #2563eb;
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
   color: #ffffff;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 6px;
+  text-decoration: none;
   font-weight: bold;
-  cursor: pointer;
 }
 
-#leave-message button[type="submit"]:hover {
-  background-color: #1d4ed8;
+nav a:hover {
+  color: #60a5fa;
 }
 
-/* Center Connect and Leave a Message on all screen sizes */
-#Connect,
-#leave-message {
+/* Name */
+
+h1 {
+  text-align: center;
+  color: #2563eb;
+  font-size: 3rem;
+  font-weight: bold;
+  margin-top: 30px;
+}
+
+/* Section Styling */
+
+section {
+  background-color: #ffffff;
+  margin: 25px auto;
+  max-width: 960px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Headings */
+
+h2 {
+  color: #1d4ed8;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-top: 0;
+}
+
+/* About Section */
+
+#About {
   text-align: center;
 }
 
-#Connect .connect-links {
-  justify-content: center;
-}
-
-#leave-message form {
-  max-width: 480px;
-  margin: 0 auto;
+#About p {
   text-align: left;
+  line-height: 1.55;
 }
 
-@media (max-width: 600px) {
-  h1 {
-    font-size: 2.2rem;
-  }
+/* Experience Section */
 
-  section {
-    margin: 16px 12px;
-    padding: 18px;
-  }
+.experience-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.experience-list > li {
+  background-color: #dbeafe;
+  padding: 16px;
+  border-radius: 8px;
+  flex: 1 1 260px;
+}
+
+.experience-list > li > strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #1e3a8a;
+  font-size: 1.05rem;
+}
+
+.experience-list ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style-type: disc;
+  font-weight: normal;
+  line-height: 1.45;
+}
+
+.experience-list ul li {
+  margin-bottom: 6px;
+}
+
+/* Skills Section */
+
+#Skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  min-height: 50px;
+}
+
+#Skills li {
+  background-color: #e6f2ff;
+  color: #1e3a8a;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+/* Projects Section */
+
+.project-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  min-height: 50px;
+}
+
+.project-item {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.project-item:last-child {
+  margin-bottom: 0;
+}
+
+.project-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.project-title,
+.project-title:visited {
+  color: #2563eb;
+  font-weight: bold;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.project-title:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.project-meta {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #1e3a8a;
+  background-color: #dbeafe;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.project-desc {
+  margin: 6px 0 0;
+  color: #333333;
+  line-height: 1.5;
+}
+
+/* Connect Section */
+
+#Connect {
+  text-align: center;
+}
+
+.connect-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.connect-links a {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 10px 15px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.connect-links a:hover {
+  background-color: #1d4ed8;
 }
