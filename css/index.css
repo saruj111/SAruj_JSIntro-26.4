@@ -1,5 +1,3 @@
-/* Optional polish to append at the bottom of css/index.css */
-
 section {
   scroll-margin-top: 76px;
 }
@@ -30,17 +28,7 @@ section {
   background-color: #1d4ed8;
 }
 
-@media (max-width: 600px) {
-  h1 {
-    font-size: 2.2rem;
-  }
-
-  section {
-    margin: 16px 12px;
-    padding: 18px;
-  }
-
-  /* Center Connect and Leave a Message */
+/* Center Connect and Leave a Message on all screen sizes */
 #Connect,
 #leave-message {
   text-align: center;
@@ -55,6 +43,14 @@ section {
   margin: 0 auto;
   text-align: left;
 }
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  section {
+    margin: 16px 12px;
+    padding: 18px;
+  }
 }
-
-
