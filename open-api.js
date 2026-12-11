@@ -1,4 +1,8 @@
-const API_KEY = "curl -H "x-api-key: live_Ta3KpPm6kVMSzZgRk1C57pKlM7hA8uBIBFsBF1XfoK0NGKU2BMHHWrbR4RoiXcJV" "https://api.thedogapi.com/v1/images/search?limit=1"";
+const res = await fetch("https://api.thedogapi.com/v1/images/search?limit=1", {
+  headers: { "x-api-key": "live_Ta3KpPm6kVMSzZgRk1C57pKlM7hA8uBIBFsBF1XfoK0NGKU2BMHHWrbR4RoiXcJV" },
+});
+const data = await res.json();
+console.log(data);
 
 const breedContainer = document.getElementById("breedContainer");
 const searchInput = document.getElementById("searchInput");
