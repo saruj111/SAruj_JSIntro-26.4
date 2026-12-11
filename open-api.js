@@ -1,5 +1,4 @@
-const API_KEY =
-  "live_Ta3KpPm6kVMSzZgRk1C57pKlM7hA8uBIBFsBF1XfoK0NGKU2BMHHWrbR4RoiXcJV"
+const API_KEY = window.APP_CONFIG?.DOG_API_KEY || ""
 
 const breedContainer = document.getElementById("breedContainer")
 const searchInput = document.getElementById("searchInput")
@@ -9,6 +8,10 @@ const randomDogBtn = document.getElementById("randomDogBtn")
 const showFavoritesBtn = document.getElementById("showFavoritesBtn")
 
 let allBreeds = []
+
+function getApiHeaders() {
+  return API_KEY ? { "x-api-key": API_KEY } : {}
+}
 
 /* FAVORITES */
 
@@ -35,17 +38,16 @@ async function fetchBreeds() {
     breedContainer.innerHTML = "<h2>Loading breeds...</h2>"
 
     const response = await fetch("https://api.thedogapi.com/v1/breeds", {
-      headers: {
-        "x-api-key": API_KEY,
-      },
+      headers: getApiHeaders(),
     })
 
     if (!response.ok) {
       throw new Error(`HTTP Error ${response.status}`)
     }
 
-    console.log("Status:", response.status);
+    const data = await response.json()
 
+    console.log("Status:", response.status)
     console.log("Breeds loaded:", data.length)
 
     allBreeds = data
@@ -183,12 +185,18 @@ function displayFavorites() {
 async function fetchRandomDog() {
   try {
     const response = await fetch("https://api.thedogapi.com/v1/images/search", {
-      headers: {
-        "x-api-key": API_KEY,
-      },
+      headers: getApiHeaders(),
     })
 
+    if (!response.ok) {
+      throw new Error(`HTTP Error ${response.status}`)
+    }
+
     const data = await response.json()
+
+    if (!Array.isArray(data) || data.length === 0 || !data[0].url) {
+      throw new Error("No random dog image returned")
+    }
 
     breedContainer.innerHTML = `
       <div class="breed-card">
@@ -202,6 +210,10 @@ async function fetchRandomDog() {
     `
   } catch (error) {
     console.error(error)
+    breedContainer.innerHTML = `
+      <h2>Error Loading Random Dog</h2>
+      <p>${error.message}</p>
+    `
   }
 }
 
