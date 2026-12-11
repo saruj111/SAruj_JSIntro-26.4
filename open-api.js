@@ -43,9 +43,7 @@ async function fetchBreeds() {
   try {
     breedContainer.innerHTML = "<p>Loading breeds...</p>";
 
-    const response = await fetch(
-  "https://api.thedogapi.com/v1/breeds?limit=200"
-)
+    const response = await fetch("https://api.thedogapi.com/v1/breeds")
 
     const data = await response.json();
 
