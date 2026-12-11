@@ -40,3 +40,19 @@ section {
     padding: 18px;
   }
 }
+
+/* Center Connect and Leave a Message */
+#Connect,
+#leave-message {
+  text-align: center;
+}
+
+#Connect .connect-links {
+  justify-content: center;
+}
+
+#leave-message form {
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: left;
+}
