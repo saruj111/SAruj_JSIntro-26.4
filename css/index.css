@@ -138,15 +138,10 @@ h2 {
 
 /* Projects Section */
 
-<<<<<<< HEAD
-#Skills ul,
-#Projects ul {
-=======
 .project-items {
   list-style: none;
   padding: 0;
   margin: 0;
->>>>>>> 07db99255022c435f4d5da889452296d4d4a356f
   min-height: 50px;
 }
 
@@ -200,13 +195,19 @@ h2 {
 
 /* Connect Section */
 
+#Connect,
+#leave-message {
+  text-align: center;
+}
+
 .connect-links {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 20px;
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 15px 0 0;
 }
 
 .connect-links a {
@@ -214,42 +215,12 @@ h2 {
   text-decoration: none;
   background-color: #2563eb;
   color: #ffffff;
-  padding: 10px 15px;
+  padding: 10px 20px;
   border-radius: 6px;
   font-weight: bold;
+  transition: background-color 0.2s;
 }
 
 .connect-links a:hover {
   background-color: #1d4ed8;
 }
-<<<<<<< HEAD
-
-#Projects ul {
-  list-style-type: none;
-  padding: 0;
-}
-
-/* Skills Styling */
-#Skills ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  list-style-type: none;
-  padding: 0;
-}
-
-#Projects li {
-  background-color: #f4f4f4;
-  margin: 8px 0;
-  padding: 10px;
-  border-radius: 5px;
-}
-
-#Skills li {
-  background-color: #e6f2ff;
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-weight: bold;
-}
-=======
->>>>>>> 07db99255022c435f4d5da889452296d4d4a356f
