@@ -15,10 +15,12 @@ nav {
   padding: 15px;
   position: sticky;
   top: 0;
+  z-index: 10;
 }
 
 nav ul {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 20px;
   list-style-type: none;
@@ -27,7 +29,7 @@ nav ul {
 }
 
 nav a {
-  color: white;
+  color: #ffffff;
   text-decoration: none;
   font-weight: bold;
 }
@@ -49,8 +51,9 @@ h1 {
 /* Section Styling */
 
 section {
-  background-color: white;
-  margin: 25px;
+  background-color: #ffffff;
+  margin: 25px auto;
+  max-width: 960px;
   padding: 25px;
   border-radius: 12px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -62,12 +65,18 @@ h2 {
   color: #1d4ed8;
   font-size: 2rem;
   font-weight: bold;
+  margin-top: 0;
 }
 
 /* About Section */
 
 #About {
   text-align: center;
+}
+
+#About p {
+  text-align: left;
+  line-height: 1.55;
 }
 
 /* Experience Section */
@@ -78,36 +87,133 @@ h2 {
   gap: 15px;
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
-.experience-list li {
+.experience-list > li {
   background-color: #dbeafe;
-  padding: 15px;
+  padding: 16px;
+  border-radius: 8px;
+  flex: 1 1 260px;
+}
+
+.experience-list > li > strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #1e3a8a;
+  font-size: 1.05rem;
+}
+
+.experience-list ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style-type: disc;
+  font-weight: normal;
+  line-height: 1.45;
+}
+
+.experience-list ul li {
+  margin-bottom: 6px;
+}
+
+/* Skills Section */
+
+#Skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  min-height: 50px;
+}
+
+#Skills li {
+  background-color: #e6f2ff;
+  color: #1e3a8a;
+  padding: 8px 16px;
   border-radius: 8px;
   font-weight: bold;
-  flex: 1 1 250px;
 }
 
-/* Skills & Projects */
+/* Projects Section */
 
+<<<<<<< HEAD
 #Skills ul,
 #Projects ul {
+=======
+.project-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+>>>>>>> 07db99255022c435f4d5da889452296d4d4a356f
   min-height: 50px;
+}
+
+.project-item {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.project-item:last-child {
+  margin-bottom: 0;
+}
+
+.project-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.project-title,
+.project-title:visited {
+  color: #2563eb;
+  font-weight: bold;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.project-title:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.project-meta {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #1e3a8a;
+  background-color: #dbeafe;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.project-desc {
+  margin: 6px 0 0;
+  color: #333333;
+  line-height: 1.5;
 }
 
 /* Connect Section */
 
 .connect-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 .connect-links a {
+  display: inline-block;
   text-decoration: none;
   background-color: #2563eb;
-  color: white;
+  color: #ffffff;
   padding: 10px 15px;
   border-radius: 6px;
   font-weight: bold;
@@ -116,6 +222,7 @@ h2 {
 .connect-links a:hover {
   background-color: #1d4ed8;
 }
+<<<<<<< HEAD
 
 #Projects ul {
   list-style-type: none;
@@ -144,3 +251,5 @@ h2 {
   border-radius: 8px;
   font-weight: bold;
 }
+=======
+>>>>>>> 07db99255022c435f4d5da889452296d4d4a356f
