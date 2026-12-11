@@ -44,11 +44,15 @@ async function fetchBreeds() {
     breedContainer.innerHTML = "<p>Loading breeds...</p>";
 
     const response = await fetch(
-      "https://api.thedogapi.com/v1/breeds"
-    );
+  "https://api.thedogapi.com/v1/breeds?limit=200"
+)
 
-    allBreeds = await response.json();
+    const data = await response.json();
 
+console.log(data);
+
+allBreeds = data;
+     
     populateBreedGroups();
     displayBreeds(allBreeds);
 
