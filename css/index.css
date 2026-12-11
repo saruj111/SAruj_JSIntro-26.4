@@ -39,9 +39,8 @@ section {
     margin: 16px 12px;
     padding: 18px;
   }
-}
 
-/* Center Connect and Leave a Message */
+  /* Center Connect and Leave a Message */
 #Connect,
 #leave-message {
   text-align: center;
@@ -56,3 +55,6 @@ section {
   margin: 0 auto;
   text-align: left;
 }
+}
+
+
