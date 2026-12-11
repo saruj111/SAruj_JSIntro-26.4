@@ -1,4 +1,4 @@
-const API_KEY = window.APP_CONFIG?.DOG_API_KEY || ""
+const API_KEY = window.APP_CONFIG?.DOG_API_KEY || "";
 
 const breedContainer = document.getElementById("breedContainer")
 const searchInput = document.getElementById("searchInput")
@@ -10,6 +10,9 @@ const showFavoritesBtn = document.getElementById("showFavoritesBtn")
 let allBreeds = []
 
 function getApiHeaders() {
+  if (!API_KEY) {
+    console.warn("No API key found. API calls may be limited or fail.");
+  }
   return API_KEY ? { "x-api-key": API_KEY } : {}
 }
 
