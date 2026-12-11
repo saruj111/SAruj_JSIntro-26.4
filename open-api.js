@@ -206,6 +206,7 @@ async function fetchRandomDog() {
         <img
           src="${data[0].url}"
           alt="Random Dog"
+          class="random-dog-img"
         >
 
         <h2>Random Dog</h2>

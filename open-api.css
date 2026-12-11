@@ -32,6 +32,13 @@ button {
   border-radius: 8px;
 }
 
+.breed-card img.random-dog-img {
+  height: auto;
+  max-height: 450px;
+  object-fit: contain;
+  background-color: #f0f0f0;
+}
+
 .favorite-btn {
   margin-top: 10px;
   background: #ffebee;
