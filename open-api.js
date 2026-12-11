@@ -1,3 +1,5 @@
+const API_KEY = "curl -H "x-api-key: live_Ta3KpPm6kVMSzZgRk1C57pKlM7hA8uBIBFsBF1XfoK0NGKU2BMHHWrbR4RoiXcJV" "https://api.thedogapi.com/v1/images/search?limit=1"";
+
 const breedContainer = document.getElementById("breedContainer");
 const searchInput = document.getElementById("searchInput");
 const groupFilter = document.getElementById("groupFilter");
@@ -8,23 +10,19 @@ const showFavoritesBtn = document.getElementById("showFavoritesBtn");
 
 let allBreeds = [];
 
-/* ---------------------------
-   LOCAL STORAGE FUNCTIONS
----------------------------- */
+/* =========================
+   FAVORITES
+========================= */
 
 function getFavorites() {
-  return JSON.parse(
-    localStorage.getItem("favoriteBreeds")
-  ) || [];
+  return JSON.parse(localStorage.getItem("favoriteBreeds")) || [];
 }
 
 function toggleFavorite(breedName) {
   let favorites = getFavorites();
 
   if (favorites.includes(breedName)) {
-    favorites = favorites.filter(
-      (name) => name !== breedName
-    );
+    favorites = favorites.filter(name => name !== breedName);
   } else {
     favorites.push(breedName);
   }
@@ -35,57 +33,70 @@ function toggleFavorite(breedName) {
   );
 }
 
-/* ---------------------------
+/* =========================
    FETCH BREEDS
----------------------------- */
+========================= */
 
 async function fetchBreeds() {
   try {
+    breedContainer.innerHTML = "<h2>Loading...</h2>";
+
     const response = await fetch(
-      "https://api.thedogapi.com/v1/breeds"
+      "https://api.thedogapi.com/v1/breeds",
+      {
+        headers: {
+          "x-api-key": API_KEY
+        }
+      }
     );
 
-    console.log("Status:", response.status);
+    if (!response.ok) {
+      throw new Error(`HTTP Error ${response.status}`);
+    }
 
     const data = await response.json();
 
-    console.log("Data:", data);
+    console.log("Breeds Loaded:", data);
+
+    if (!Array.isArray(data)) {
+      throw new Error("API did not return an array");
+    }
 
     allBreeds = data;
 
+    populateBreedGroups();
+    displayBreeds(allBreeds);
+
   } catch (error) {
     console.error(error);
+
+    breedContainer.innerHTML = `
+      <h2>Error Loading Breeds</h2>
+      <p>${error.message}</p>
+    `;
   }
 }
 
-    breedContainer.innerHTML =
-      "<p>Failed to load breeds.</p>";
-  }
-}
-
-/* ---------------------------
-   DROPDOWN FILTER
----------------------------- */
+/* =========================
+   BREED GROUP DROPDOWN
+========================= */
 
 function populateBreedGroups() {
-  const existingOptions =
-    groupFilter.querySelectorAll("option");
-
-  if (existingOptions.length > 1) return;
+  groupFilter.innerHTML =
+    '<option value="">All Breed Groups</option>';
 
   const groups = [
     ...new Set(
       allBreeds
-        .map((breed) => breed.breed_group)
+        .map(breed => breed.breed_group)
         .filter(Boolean)
-    ),
+    )
   ];
 
   groups.sort();
 
-  groups.forEach((group) => {
-    const option =
-      document.createElement("option");
+  groups.forEach(group => {
+    const option = document.createElement("option");
 
     option.value = group;
     option.textContent = group;
@@ -94,24 +105,29 @@ function populateBreedGroups() {
   });
 }
 
-/* ---------------------------
+/* =========================
    DISPLAY BREEDS
----------------------------- */
+========================= */
 
 function displayBreeds(breeds) {
 
   breedContainer.innerHTML = "";
 
-  if (breeds.length === 0) {
+  if (!Array.isArray(breeds)) {
     breedContainer.innerHTML =
-      "<h2>No breeds found.</h2>";
+      "<h2>Invalid breed data</h2>";
     return;
   }
 
-  breeds.forEach((breed) => {
+  if (breeds.length === 0) {
+    breedContainer.innerHTML =
+      "<h2>No breeds found</h2>";
+    return;
+  }
 
-    const favorites =
-      getFavorites();
+  breeds.forEach(breed => {
+
+    const favorites = getFavorites();
 
     const isFavorite =
       favorites.includes(breed.name);
@@ -121,12 +137,9 @@ function displayBreeds(breeds) {
 
     card.classList.add("breed-card");
 
-    let imageUrl = "";
-
-    if (breed.reference_image_id) {
-      imageUrl =
-        `https://cdn2.thedogapi.com/images/${breed.reference_image_id}.jpg`;
-    }
+    const imageUrl = breed.reference_image_id
+      ? `https://cdn2.thedogapi.com/images/${breed.reference_image_id}.jpg`
+      : "";
 
     card.innerHTML = `
       <img
@@ -157,47 +170,34 @@ function displayBreeds(breeds) {
         ${breed.temperament || "Unknown"}
       </p>
 
-      <button
-        class="favorite-btn"
-      >
+      <button class="favorite-btn">
         ${isFavorite ? "❤️ Saved" : "🤍 Favorite"}
       </button>
     `;
 
     const favoriteBtn =
-      card.querySelector(
-        ".favorite-btn"
-      );
+      card.querySelector(".favorite-btn");
 
     favoriteBtn.addEventListener(
       "click",
       () => {
 
-        toggleFavorite(
-          breed.name
-        );
-
-        const favorites =
-          getFavorites();
+        toggleFavorite(breed.name);
 
         favoriteBtn.textContent =
-          favorites.includes(
-            breed.name
-          )
+          getFavorites().includes(breed.name)
             ? "❤️ Saved"
             : "🤍 Favorite";
       }
     );
 
-    breedContainer.appendChild(
-      card
-    );
+    breedContainer.appendChild(card);
   });
 }
 
-/* ---------------------------
+/* =========================
    SEARCH + FILTER
----------------------------- */
+========================= */
 
 function filterBreeds() {
 
@@ -208,34 +208,28 @@ function filterBreeds() {
     groupFilter.value;
 
   const filtered =
-    allBreeds.filter(
-      (breed) => {
+    allBreeds.filter(breed => {
 
-        const matchesName =
-          breed.name
-            .toLowerCase()
-            .includes(
-              searchText
-            );
+      const matchesSearch =
+        breed.name
+          .toLowerCase()
+          .includes(searchText);
 
-        const matchesGroup =
-          selectedGroup === "" ||
-          breed.breed_group ===
-            selectedGroup;
+      const matchesGroup =
+        selectedGroup === "" ||
+        breed.breed_group ===
+          selectedGroup;
 
-        return (
-          matchesName &&
-          matchesGroup
-        );
-      }
-    );
+      return matchesSearch &&
+             matchesGroup;
+    });
 
   displayBreeds(filtered);
 }
 
-/* ---------------------------
+/* =========================
    FAVORITES VIEW
----------------------------- */
+========================= */
 
 function displayFavorites() {
 
@@ -243,21 +237,16 @@ function displayFavorites() {
     getFavorites();
 
   const favoriteBreeds =
-    allBreeds.filter(
-      (breed) =>
-        favorites.includes(
-          breed.name
-        )
+    allBreeds.filter(breed =>
+      favorites.includes(breed.name)
     );
 
-  displayBreeds(
-    favoriteBreeds
-  );
+  displayBreeds(favoriteBreeds);
 }
 
-/* ---------------------------
+/* =========================
    RANDOM DOG
----------------------------- */
+========================= */
 
 async function fetchRandomDog() {
 
@@ -265,7 +254,12 @@ async function fetchRandomDog() {
 
     const response =
       await fetch(
-        "https://api.thedogapi.com/v1/images/search"
+        "https://api.thedogapi.com/v1/images/search",
+        {
+          headers: {
+            "x-api-key": API_KEY
+          }
+        }
       );
 
     const data =
@@ -280,10 +274,7 @@ async function fetchRandomDog() {
 
         <h2>Random Dog</h2>
 
-        <p>
-          Click again
-          for another dog!
-        </p>
+        <p>Click again for another dog!</p>
       </div>
     `;
 
@@ -292,20 +283,21 @@ async function fetchRandomDog() {
     console.error(error);
 
     breedContainer.innerHTML =
-      "<p>Could not load random dog.</p>";
+      "<h2>Unable to load random dog.</h2>";
   }
 }
 
-/* ---------------------------
-   EVENT LISTENERS
----------------------------- */
+/* =========================
+   EVENTS
+========================= */
 
 showBreedsBtn.addEventListener(
   "click",
-  () =>
-    displayBreeds(
-      allBreeds
-    )
+  () => {
+    searchInput.value = "";
+    groupFilter.value = "";
+    displayBreeds(allBreeds);
+  }
 );
 
 randomDogBtn.addEventListener(
@@ -328,8 +320,8 @@ groupFilter.addEventListener(
   filterBreeds
 );
 
-/* ---------------------------
+/* =========================
    START APP
----------------------------- */
+========================= */
 
 fetchBreeds();
