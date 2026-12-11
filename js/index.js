@@ -85,8 +85,18 @@ fetch("https://api.github.com/users/saruj111/repos")
   })
   .then((data) => {
     const repositories = data;
+    const excludedProjects = [
+      "Music-api-project",
+      "saruj111",
+      "SAruj_JSIntro-26.4",
+      "TensorFlow",
+      "Test",
+    ];
 
     for (let i = 0; i < repositories.length; i++) {
+      if (excludedProjects.includes(repositories[i].name)) {
+        continue;
+      }
       const project = document.createElement("li");
       project.innerText = repositories[i].name;
       projectList.appendChild(project);

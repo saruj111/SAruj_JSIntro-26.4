@@ -198,29 +198,109 @@ h2 {
 #Connect,
 #leave-message {
   text-align: center;
+  max-width: 800px;
+  margin: 40px auto;
 }
 
 .connect-links {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 25px;
   list-style: none;
   padding: 0;
-  margin: 15px 0 0;
+  margin: 25px 0 0;
 }
 
 .connect-links a {
-  display: inline-block;
+  display: flex;
+  align-items: center;
   text-decoration: none;
   background-color: #2563eb;
   color: #ffffff;
-  padding: 10px 20px;
-  border-radius: 6px;
+  padding: 12px 24px;
+  border-radius: 50px;
   font-weight: bold;
-  transition: background-color 0.2s;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
 }
 
 .connect-links a:hover {
   background-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* Leave a Message Form Styling */
+
+#leave-message form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  background-color: #f8fafc;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  margin-top: 20px;
+}
+
+#leave-message label {
+  font-weight: bold;
+  color: #1e3a8a;
+  margin-bottom: -10px;
+}
+
+#leave-message input,
+#leave-message textarea {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+#leave-message input:focus,
+#leave-message textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+#leave-message button {
+  background-color: #2563eb;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 10px;
+}
+
+#leave-message button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Messages Section */
+#messages {
+  max-width: 800px;
+  margin: 40px auto;
+}
+
+#messages ul {
+  list-style: none;
+  padding: 0;
+}
+
+#messages li {
+  background: #f1f5f9;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border-left: 4px solid #2563eb;
 }
