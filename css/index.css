@@ -195,14 +195,9 @@ h2 {
 
 /* Connect Section */
 
-#Connect {
-  text-align: center;
-}
-
 .connect-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 20px;
   list-style: none;
   padding: 0;
