@@ -90,7 +90,7 @@ h2 {
 
 /* Skills & Projects */
 
-#skills ul,
+#Skills ul,
 #Projects ul {
   min-height: 50px;
 }
@@ -123,7 +123,7 @@ h2 {
 }
 
 /* Skills Styling */
-#skills ul {
+#Skills ul {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -138,7 +138,7 @@ h2 {
   border-radius: 5px;
 }
 
-#skills li {
+#Skills li {
   background-color: #e6f2ff;
   padding: 8px 16px;
   border-radius: 8px;

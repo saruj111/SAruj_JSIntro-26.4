@@ -17,10 +17,19 @@ copyright.innerHTML = `&copy; S. Aruj ${thisYear}`;
 footer.appendChild(copyright);
 
 // Create List of Skills
-const skills = ["JavaScript", "HTML", "CSS", "Git", "GitHub", "AWS"];
+const skills = [
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "Python",
+  "Git & GitHub",
+  "AWS Cloud Computing",
+  "Cybersecurity",
+];
 
-const skillsSection = document.getElementById("skills");
+const skillsSection = document.getElementById("Skills");
 const skillsList = skillsSection.querySelector("ul");
+skillsList.innerHTML = "";
 
 for (let i = 0; i < skills.length; i++) {
   const skill = document.createElement("li");
