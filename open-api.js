@@ -1,68 +1,226 @@
-const output = document.getElementById("output")
+const API_KEY =
+  "live_Ta3KpPm6kVMSzZgRk1C57pKlM7hA8uBIBFsBF1XfoK0NGKU2BMHHWrbR4RoiXcJV"
 
-const breedsBtn = document.getElementById("breedsBtn")
+const breedContainer = document.getElementById("breedContainer")
+const searchInput = document.getElementById("searchInput")
+const groupFilter = document.getElementById("groupFilter")
+const showBreedsBtn = document.getElementById("showBreedsBtn")
 const randomDogBtn = document.getElementById("randomDogBtn")
+const showFavoritesBtn = document.getElementById("showFavoritesBtn")
 
-// Endpoint 1
-async function getBreeds() {
+let allBreeds = []
+
+/* FAVORITES */
+
+function getFavorites() {
+  return JSON.parse(localStorage.getItem("favoriteBreeds")) || []
+}
+
+function toggleFavorite(breedName) {
+  let favorites = getFavorites()
+
+  if (favorites.includes(breedName)) {
+    favorites = favorites.filter((name) => name !== breedName)
+  } else {
+    favorites.push(breedName)
+  }
+
+  localStorage.setItem("favoriteBreeds", JSON.stringify(favorites))
+}
+
+/* FETCH BREEDS */
+
+async function fetchBreeds() {
   try {
-    const response = await fetch("https://dog.ceo/api/breeds/list/all")
+    breedContainer.innerHTML = "<h2>Loading breeds...</h2>"
+
+    const response = await fetch("https://api.thedogapi.com/v1/breeds", {
+      headers: {
+        "x-api-key": API_KEY,
+      },
+    })
 
     if (!response.ok) {
-      throw new Error("Failed to fetch breeds")
+      throw new Error(`HTTP Error ${response.status}`)
     }
 
     const data = await response.json()
 
-    output.innerHTML = ""
+    console.log("Breeds loaded:", data.length)
 
-    const list = document.createElement("ul")
+    allBreeds = data
 
-    Object.keys(data.message)
-      .slice(0, 20)
-      .forEach((breed) => {
-        const item = document.createElement("li")
-
-        item.textContent = breed
-
-        list.appendChild(item)
-      })
-
-    output.appendChild(list)
+    populateBreedGroups()
+    displayBreeds(allBreeds)
   } catch (error) {
     console.error(error)
-    output.textContent = "Sorry, something went wrong loading breeds."
+
+    breedContainer.innerHTML = `
+      <h2>Error Loading Breeds</h2>
+      <p>${error.message}</p>
+    `
   }
 }
 
-// Endpoint 2
-async function getRandomDog() {
-  try {
-    const response = await fetch("https://dog.ceo/api/breeds/image/random")
+/* BREED GROUPS */
 
-    if (!response.ok) {
-      throw new Error("Failed to fetch dog image")
-    }
+function populateBreedGroups() {
+  groupFilter.innerHTML = '<option value="">All Breed Groups</option>'
+
+  const groups = [
+    ...new Set(allBreeds.map((breed) => breed.breed_group).filter(Boolean)),
+  ]
+
+  groups.sort()
+
+  groups.forEach((group) => {
+    const option = document.createElement("option")
+    option.value = group
+    option.textContent = group
+
+    groupFilter.appendChild(option)
+  })
+}
+
+/* DISPLAY BREEDS */
+
+function displayBreeds(breeds) {
+  breedContainer.innerHTML = ""
+
+  if (breeds.length === 0) {
+    breedContainer.innerHTML = "<h2>No breeds found</h2>"
+    return
+  }
+
+  breeds.forEach((breed) => {
+    const isFavorite = getFavorites().includes(breed.name)
+
+    const card = document.createElement("div")
+
+    card.classList.add("breed-card")
+
+    const imageUrl = breed.reference_image_id
+      ? `https://cdn2.thedogapi.com/images/${breed.reference_image_id}.jpg`
+      : "https://placehold.co/400x300?text=No+Image"
+
+    card.innerHTML = `
+      <img
+        src="${imageUrl}"
+        alt="${breed.name}"
+        onerror="this.src='https://placehold.co/400x300?text=No+Image'"
+      >
+
+      <h2>${breed.name}</h2>
+
+      <p><strong>Breed Group:</strong>
+        ${breed.breed_group || "Unknown"}
+      </p>
+
+      <p><strong>Origin:</strong>
+        ${breed.origin || "Unknown"}
+      </p>
+
+      <p><strong>Life Span:</strong>
+        ${breed.life_span || "Unknown"}
+      </p>
+
+      <p><strong>Temperament:</strong>
+        ${breed.temperament || "Unknown"}
+      </p>
+
+      <button class="favorite-btn">
+        ${isFavorite ? "❤️ Saved" : "🤍 Favorite"}
+      </button>
+    `
+
+    const favoriteBtn = card.querySelector(".favorite-btn")
+
+    favoriteBtn.addEventListener("click", () => {
+      toggleFavorite(breed.name)
+
+      favoriteBtn.textContent = getFavorites().includes(breed.name)
+        ? "❤️ Saved"
+        : "🤍 Favorite"
+    })
+
+    breedContainer.appendChild(card)
+  })
+}
+
+/* SEARCH + FILTER */
+
+function filterBreeds() {
+  const searchText = searchInput.value.toLowerCase()
+
+  const selectedGroup = groupFilter.value
+
+  const filtered = allBreeds.filter((breed) => {
+    const matchesName = breed.name.toLowerCase().includes(searchText)
+
+    const matchesGroup =
+      selectedGroup === "" || breed.breed_group === selectedGroup
+
+    return matchesName && matchesGroup
+  })
+
+  displayBreeds(filtered)
+}
+
+/* FAVORITES VIEW */
+
+function displayFavorites() {
+  const favorites = getFavorites()
+
+  const favoriteBreeds = allBreeds.filter((breed) =>
+    favorites.includes(breed.name),
+  )
+
+  displayBreeds(favoriteBreeds)
+}
+
+/* RANDOM DOG */
+
+async function fetchRandomDog() {
+  try {
+    const response = await fetch("https://api.thedogapi.com/v1/images/search", {
+      headers: {
+        "x-api-key": API_KEY,
+      },
+    })
 
     const data = await response.json()
 
-    output.innerHTML = `
+    breedContainer.innerHTML = `
+      <div class="breed-card">
+        <img
+          src="${data[0].url}"
+          alt="Random Dog"
+        >
 
-      <img
-        src="${data.message}"
-        alt="Random dog"
-      >
-
+        <h2>Random Dog</h2>
+      </div>
     `
   } catch (error) {
     console.error(error)
-
-    output.textContent = "Sorry, something went wrong loading the dog image."
   }
 }
 
-breedsBtn.addEventListener("click", getBreeds)
-randomDogBtn.addEventListener("click", getRandomDog)
+/* EVENTS */
 
-// Load one endpoint by default
-getRandomDog()
+searchInput.addEventListener("input", filterBreeds)
+
+groupFilter.addEventListener("change", filterBreeds)
+
+showBreedsBtn.addEventListener("click", () => {
+  searchInput.value = ""
+  groupFilter.value = ""
+  displayBreeds(allBreeds)
+})
+
+showFavoritesBtn.addEventListener("click", displayFavorites)
+
+randomDogBtn.addEventListener("click", fetchRandomDog)
+
+/* START */
+
+fetchBreeds()

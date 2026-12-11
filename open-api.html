@@ -2,24 +2,100 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Dog API Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dog API Explorer</title>
 
-    <link rel="stylesheet" href="css/open-api.css" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f4f4f4;
+      }
+
+      h1 {
+        text-align: center;
+      }
+
+      .controls {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      input,
+      select,
+      button {
+        padding: 10px;
+        margin: 5px;
+        font-size: 16px;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      #breedContainer {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+      }
+
+      .breed-card {
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      .breed-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .favorite-btn {
+        margin-top: 10px;
+        background-color: #ffe0e0;
+        border: none;
+        padding: 10px;
+        border-radius: 5px;
+      }
+
+      .favorite-btn:hover {
+        background-color: #ffd0d0;
+      }
+
+      .home-link {
+        text-decoration: none;
+        display: inline-block;
+        margin-bottom: 20px;
+      }
+    </style>
   </head>
+
   <body>
-    <nav>
-      <a href="index.html">Portfolio Home</a>
-    </nav>
+    <a class="home-link" href="index.html"> ← Portfolio Home </a>
 
-    <h1>Dog API Explorer</h1>
+    <h1>🐶 Dog API Explorer</h1>
 
-    <div class="buttons">
-      <button id="breedsBtn">Show Breeds</button>
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search breeds..." />
+
+      <select id="groupFilter">
+        <option value="">All Breed Groups</option>
+      </select>
+
+      <button id="showBreedsBtn">Show Breeds</button>
+
       <button id="randomDogBtn">Random Dog</button>
+
+      <button id="showFavoritesBtn">❤️ Favorites</button>
     </div>
 
-    <div id="output"></div>
+    <div id="breedContainer"></div>
 
-    <script src="js/open-api.js"></script>
+    <script src="open-api.js"></script>
   </body>
 </html>
