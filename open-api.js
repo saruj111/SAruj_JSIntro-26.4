@@ -44,7 +44,7 @@ async function fetchBreeds() {
       throw new Error(`HTTP Error ${response.status}`)
     }
 
-    const data = await response.json()
+    console.log("Status:", response.status);
 
     console.log("Breeds loaded:", data.length)
 

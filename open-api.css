@@ -1,21 +1,41 @@
 body {
   font-family: Arial, sans-serif;
-  text-align: center;
   padding: 20px;
+  background: #f4f4f4;
 }
 
+input,
+select,
 button {
-  padding: 10px 15px;
-  margin: 10px;
-  cursor: pointer;
+  padding: 10px;
+  margin: 5px;
 }
 
-img {
-  max-width: 400px;
-  border-radius: 10px;
+#breedContainer {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
   margin-top: 20px;
 }
 
-ul {
-  list-style-type: none;
+.breed-card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.breed-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.favorite-btn {
+  margin-top: 10px;
+  background: #ffebee;
+  border: none;
+  cursor: pointer;
 }

@@ -117,8 +117,12 @@ h2 {
   background-color: #1d4ed8;
 }
 
-/* Skills Styling */
+#Projects ul {
+  list-style-type: none;
+  padding: 0;
+}
 
+/* Skills Styling */
 #skills ul {
   display: flex;
   flex-wrap: wrap;
@@ -127,63 +131,16 @@ h2 {
   padding: 0;
 }
 
+#Projects li {
+  background-color: #f4f4f4;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 5px;
+}
+
 #skills li {
   background-color: #e6f2ff;
   padding: 8px 16px;
   border-radius: 8px;
   font-weight: bold;
-}
-
-/* Message Form */
-
-#leave-message form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 600px;
-}
-
-#leave-message input,
-#leave-message textarea {
-  padding: 10px;
-  font-size: 1rem;
-  width: 100%;
-}
-
-#leave-message textarea {
-  min-height: 120px;
-}
-
-#leave-message button,
-#messages button {
-  padding: 10px 15px;
-  cursor: pointer;
-}
-
-#messages ul {
-  list-style-type: none;
-  padding: 0;
-}
-
-#messages li {
-  margin-bottom: 15px;
-}
-
-/* Footer */
-
-footer {
-  text-align: center;
-  padding: 20px;
-  background-color: #1f2937;
-  color: white;
-  margin-top: 20px;
-}
-
-@media (max-width: 768px) {
-  #leave-message input,
-  #leave-message textarea,
-  #leave-message button {
-    font-size: 1rem;
-    width: 100%;
-  }
 }
