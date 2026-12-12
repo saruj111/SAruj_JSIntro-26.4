@@ -230,7 +230,7 @@ groupFilter.addEventListener("change", filterBreeds)
 showBreedsBtn.addEventListener("click", () => {
   searchInput.value = ""
   groupFilter.value = ""
-  displayBreeds(allBreeds)
+  fetchBreeds()
 })
 
 showFavoritesBtn.addEventListener("click", displayFavorites)
